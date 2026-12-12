@@ -60,8 +60,18 @@ const CONFIG = {
   timezone: "Europe/Ljubljana",
   bookingWindowDays: 14,     // how far ahead clients can book
   minNoticeHours: 48,        // earliest bookable slot is 2 days out
-  bufferMinutes: 10,         // gap kept after every appointment
-  slotStepMinutes: 10,       // candidate start times every 10 min
+  // All of the below is backoffice-configurable per business.
+  holidays: {                // public holidays, closed automatically
+    country: "SI",
+    closedOnHolidays: true,
+    dates: ["2026-01-01","2026-01-02","2026-02-08","2026-04-06","2026-04-27",
+            "2026-05-01","2026-05-02","2026-06-25","2026-08-15","2026-10-31",
+            "2026-11-01","2026-12-25","2026-12-26",
+            "2027-01-01","2027-01-02","2027-02-08","2027-03-29","2027-04-27",
+            "2027-05-01","2027-05-02","2027-06-25","2027-08-15","2027-10-31",
+            "2027-11-01","2027-12-25","2027-12-26"]
+  },
+  extraClosedDates: ["2026-12-24"],  // e.g. Christmas Eve, editable in backoffice
   // PLACEHOLDER hours, same every week, to confirm with her.
   // 0=Sunday ... 6=Saturday, [start, end] in 24h "HH:MM", null = closed
   weeklyHours: {
@@ -74,12 +84,13 @@ const CONFIG = {
     6: null
   },
   services: [
-    { id: "psihoterapija", name: "Psihoterapija", duration: 50, price: 50, mode: "request" },
-    { id: "refleksoterapija", name: "Refleksoterapija", duration: 60, price: 45, mode: "instant" },
-    { id: "masaza-cela-30", name: "Masaža celega telesa, 30 minut", duration: 30, price: 30, mode: "instant" },
-    { id: "masaza-cela-60", name: "Masaža celega telesa, 60 minut", duration: 60, price: 50, mode: "instant" },
-    { id: "masaza-hrbet-30", name: "Masaža hrbta, 30 minut", duration: 30, price: 30, mode: "instant" },
-    { id: "masaza-hrbet-60", name: "Masaža hrbta, 60 minut", duration: 60, price: 50, mode: "instant" }
+    // slotStep: clean start-time grid. buffer: gap kept around appointments.
+    { id: "psihoterapija", name: "Psihoterapija", duration: 50, price: 50, mode: "request", slotStep: 60, buffer: 10 },
+    { id: "refleksoterapija", name: "Refleksoterapija", duration: 60, price: 45, mode: "instant", slotStep: 60, buffer: 0 },
+    { id: "masaza-cela-30", name: "Masaža celega telesa, 30 minut", duration: 30, price: 30, mode: "instant", slotStep: 30, buffer: 0 },
+    { id: "masaza-cela-60", name: "Masaža celega telesa, 60 minut", duration: 60, price: 50, mode: "instant", slotStep: 60, buffer: 0 },
+    { id: "masaza-hrbet-30", name: "Masaža hrbta, 30 minut", duration: 30, price: 30, mode: "instant", slotStep: 30, buffer: 0 },
+    { id: "masaza-hrbet-60", name: "Masaža hrbta, 60 minut", duration: 60, price: 50, mode: "instant", slotStep: 60, buffer: 0 }
   ]
 };
 
@@ -100,14 +111,16 @@ function availableDays(config, serviceId, busy, now) {
     const hours = config.weeklyHours[d.getDay()];
     if (!hours) continue;
     const key = dateKey(d);
+    if (config.holidays.closedOnHolidays && config.holidays.dates.includes(key)) continue;
+    if ((config.extraClosedDates || []).includes(key)) continue;
     const dayBusy = busy.filter(b => b.date === key);
     if (dayBusy.some(b => b.allDay)) continue;
     const slots = [];
-    for (let start = mins(hours[0]); start + svc.duration <= mins(hours[1]); start += config.slotStepMinutes) {
+    for (let start = mins(hours[0]); start + svc.duration <= mins(hours[1]); start += svc.slotStep) {
       const end = start + svc.duration;
       const slotTime = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(start / 60), start % 60);
       if (slotTime < earliest) continue;
-      const clash = dayBusy.some(b => start < mins(b.end) + config.bufferMinutes && end + config.bufferMinutes > mins(b.start));
+      const clash = dayBusy.some(b => start < mins(b.end) + svc.buffer && end + svc.buffer > mins(b.start));
       if (!clash) slots.push(hhmm(start));
     }
     if (slots.length) days.push({ date: key, slots });
