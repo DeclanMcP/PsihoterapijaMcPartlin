@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="sl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rezervacija termina — prototip</title>
+<style>
+:root{--ink:#131347;--mid:#2b2a6b;--lav:#e0dcee;--bg:#f6f5fb;--muted:#5a5878}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:#1c1b33}
+.wrap{max-width:680px;margin:0 auto;padding:1.2rem}
+.banner{background:var(--ink);color:#fff;text-align:center;padding:.7rem 1rem;font-weight:600}
+.card{background:#fff;border:1px solid var(--lav);border-radius:16px;padding:1.4rem;margin-top:1rem}
+h1{color:var(--ink);font-size:1.6rem;margin:.2rem 0}h2{color:var(--ink);font-size:1.1rem;margin:1.2rem 0 .6rem}
+.sub{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+button{font:inherit;cursor:pointer}
+.opt{border:2px solid var(--lav);background:#fff;border-radius:12px;padding:.8rem;text-align:left}
+.opt:hover{border-color:var(--mid)}
+.opt.sel{border-color:var(--ink);background:var(--lav)}
+.opt small{display:block;color:var(--muted);margin-top:.2rem}
+.days{display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.4rem}
+.day{flex:0 0 auto;border:2px solid var(--lav);background:#fff;border-radius:12px;padding:.6rem .8rem;text-align:center}
+.day.sel{border-color:var(--ink);background:var(--lav)}
+.day small{display:block;color:var(--muted)}
+.slots{display:flex;flex-wrap:wrap;gap:.5rem}
+.slot{border:2px solid var(--lav);background:#fff;border-radius:999px;padding:.5rem 1rem}
+.slot.sel{border-color:var(--ink);background:var(--ink);color:#fff}
+label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+input{width:100%;padding:.75rem;border:2px solid var(--lav);border-radius:10px;font:inherit}
+.cta{width:100%;margin-top:1.2rem;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:1rem;font-weight:700}
+.cta:disabled{opacity:.4;cursor:default}
+.note{background:var(--lav);border-radius:12px;padding:.9rem;margin-top:1rem}
+.ok{background:#e7f4ea;border:1px solid #bfe3c8;border-radius:12px;padding:1rem;margin-top:1rem}
+.err{color:#a11;margin-top:.6rem;font-weight:600}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="banner">Prototip rezervacije — delovni čas je začasen, podatki se nikamor ne pošiljajo.</div>
+<div class="wrap"><div class="card">
+<h1>Rezervacija termina</h1>
+<p class="sub">Izberite storitev, dan in uro. Psihoterapijo potrdi terapevtka, ostale storitve so potrjene takoj.</p>
+<h2>1. Storitev</h2><div class="grid" id="services"></div>
+<div id="when" hidden>
+<h2>2. Dan</h2><div class="days" id="days"></div>
+<h2>3. Ura</h2><div class="slots" id="slots"></div>
+</div>
+<div id="form" hidden>
+<h2>4. Vaši podatki</h2>
+<label for="name">Ime in priimek *</label><input id="name" autocomplete="name">
+<label for="phone">Telefon *</label><input id="phone" type="tel" autocomplete="tel">
+<label for="email">E-pošta *</label><input id="email" type="email" autocomplete="email">
+<div class="note" id="summary"></div>
+<button class="cta" id="submit"></button>
+<div class="err" id="err"></div>
+</div>
+<div id="done"></div>
+</div></div>
+<script>
+// Availability engine, piece 1. Pure logic, no UI, no storage.
+// Generic: everything business-specific lives in CONFIG.
+const CONFIG = {
+  timezone: "Europe/Ljubljana",
+  bookingWindowDays: 14,     // how far ahead clients can book
+  minNoticeHours: 48,        // earliest bookable slot is 2 days out
+  bufferMinutes: 10,         // gap kept after every appointment
+  slotStepMinutes: 10,       // candidate start times every 10 min
+  // PLACEHOLDER hours, same every week, to confirm with her.
+  // 0=Sunday ... 6=Saturday, [start, end] in 24h "HH:MM", null = closed
+  weeklyHours: {
+    0: null,
+    1: ["09:00", "17:00"],
+    2: ["09:00", "17:00"],
+    3: ["09:00", "17:00"],
+    4: ["09:00", "17:00"],
+    5: ["09:00", "17:00"],
+    6: null
+  },
+  services: [
+    { id: "psihoterapija", name: "Psihoterapija", duration: 50, price: 50, mode: "request" },
+    { id: "refleksoterapija", name: "Refleksoterapija", duration: 60, price: 45, mode: "instant" },
+    { id: "masaza-cela-30", name: "Masaža celega telesa, 30 minut", duration: 30, price: 30, mode: "instant" },
+    { id: "masaza-cela-60", name: "Masaža celega telesa, 60 minut", duration: 60, price: 50, mode: "instant" },
+    { id: "masaza-hrbet-30", name: "Masaža hrbta, 30 minut", duration: 30, price: 30, mode: "instant" },
+    { id: "masaza-hrbet-60", name: "Masaža hrbta, 60 minut", duration: 60, price: 50, mode: "instant" }
+  ]
+};
+
+function mins(hhmm) { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; }
+function hhmm(min) { return String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0"); }
+function dateKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+// busy: [{date:"2026-12-15", start:"10:00", end:"11:00"}] bookings + blocks,
+//       or all-day block {date:"2026-12-25", allDay:true}
+// Returns [{date, slots:["09:00", ...]}] for the booking window.
+function availableDays(config, serviceId, busy, now) {
+  const svc = config.services.find(s => s.id === serviceId);
+  if (!svc) throw new Error("unknown service " + serviceId);
+  const earliest = new Date(now.getTime() + config.minNoticeHours * 3600e3);
+  const days = [];
+  for (let i = 0; i <= config.bookingWindowDays; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    const hours = config.weeklyHours[d.getDay()];
+    if (!hours) continue;
+    const key = dateKey(d);
+    const dayBusy = busy.filter(b => b.date === key);
+    if (dayBusy.some(b => b.allDay)) continue;
+    const slots = [];
+    for (let start = mins(hours[0]); start + svc.duration <= mins(hours[1]); start += config.slotStepMinutes) {
+      const end = start + svc.duration;
+      const slotTime = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(start / 60), start % 60);
+      if (slotTime < earliest) continue;
+      const clash = dayBusy.some(b => start < mins(b.end) + config.bufferMinutes && end + config.bufferMinutes > mins(b.start));
+      if (!clash) slots.push(hhmm(start));
+    }
+    if (slots.length) days.push({ date: key, slots });
+  }
+  return days;
+}
+
+
+
+// Sample busy times so the prototype shows realistic gaps.
+function rel(days, start, end){ const d=new Date(); d.setDate(d.getDate()+days);
+  return {date: dateKey(d), start, end}; }
+const BUSY = [ rel(3,"10:00","10:50"), rel(3,"13:00","14:00"), rel(4,"09:00","13:00") ];
+
+const state = { service:null, date:null, slot:null };
+const $ = id => document.getElementById(id);
+const dayNames = ["ned","pon","tor","sre","čet","pet","sob"];
+const monthNames = ["jan","feb","mar","apr","maj","jun","jul","avg","sep","okt","nov","dec"];
+
+CONFIG.services.forEach(s => {
+  const b = document.createElement("button"); b.className = "opt";
+  b.innerHTML = "<strong>"+s.name+"</strong><small>"+s.duration+" minut · "+s.price+" € · "+
+    (s.mode==="request" ? "po potrditvi" : "takojšnja potrditev")+"</small>";
+  b.onclick = () => { state.service=s; state.date=null; state.slot=null;
+    document.querySelectorAll("#services .opt").forEach(x=>x.classList.remove("sel"));
+    b.classList.add("sel"); renderDays(); };
+  $("services").appendChild(b);
+});
+
+function renderDays(){
+  $("when").hidden = false; $("form").hidden = true; $("done").innerHTML = "";
+  const days = availableDays(CONFIG, state.service.id, BUSY, new Date());
+  $("days").innerHTML = ""; $("slots").innerHTML = "";
+  days.forEach(d => {
+    const dt = new Date(d.date+"T12:00:00");
+    const b = document.createElement("button"); b.className = "day";
+    b.innerHTML = "<strong>"+dt.getDate()+". "+monthNames[dt.getMonth()]+"</strong><small>"+dayNames[dt.getDay()]+"</small>";
+    b.onclick = () => { state.date=d.date; state.slot=null;
+      document.querySelectorAll(".day").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel"); renderSlots(d); };
+    $("days").appendChild(b);
+  });
+  if (days.length) $("days").firstChild.click();
+}
+function renderSlots(day){
+  $("slots").innerHTML = ""; $("form").hidden = true;
+  day.slots.forEach(t => {
+    const b = document.createElement("button"); b.className = "slot"; b.textContent = t;
+    b.onclick = () => { state.slot=t;
+      document.querySelectorAll(".slot").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel"); renderForm(); };
+    $("slots").appendChild(b);
+  });
+}
+function fmtDate(key){ const dt=new Date(key+"T12:00:00");
+  return dayNames[dt.getDay()]+", "+dt.getDate()+". "+monthNames[dt.getMonth()]; }
+function renderForm(){
+  $("form").hidden = false; $("err").textContent = "";
+  const s = state.service;
+  $("summary").innerHTML = "<strong>"+s.name+"</strong> · "+fmtDate(state.date)+" ob "+state.slot+
+    " · "+s.duration+" minut · "+s.price+" €<br>"+
+    (s.mode==="request"
+      ? "Termin je dogovorjen šele, ko ga terapevtka potrdi. Potrditev prejmete po e-pošti."
+      : "Termin bo potrjen takoj. Potrditev in opomnik prejmete po e-pošti.");
+  $("submit").textContent = s.mode==="request" ? "Pošljite povpraševanje za termin" : "Rezervirajte termin";
+}
+$("submit").onclick = () => {
+  const name=$("name").value.trim(), phone=$("phone").value.trim(), email=$("email").value.trim();
+  if (!name || phone.replace(/\D/g,"").length < 8 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    $("err").textContent = "Izpolnite ime, veljavno telefonsko številko in e-poštni naslov."; return;
+  }
+  const s = state.service;
+  $("form").hidden = true; $("when").hidden = true;
+  $("done").innerHTML = '<div class="ok"><strong>'+
+    (s.mode==="request" ? "Hvala. Povpraševanje je poslano." : "Termin je rezerviran.")+
+    "</strong><br>"+s.name+" · "+fmtDate(state.date)+" ob "+state.slot+
+    (s.mode==="request"
+      ? "<br>Terapevtka bo termin potrdila po e-pošti. Če termina ne bo mogla potrditi, vam bo predlagala drugega."
+      : "<br>Potrditev smo poslali na "+email+". Dan pred terminom prejmete opomnik.")+
+    "</div>";
+};
+</script></body></html>
