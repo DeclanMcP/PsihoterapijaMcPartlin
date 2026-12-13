@@ -7,13 +7,13 @@
 <meta name="description" content="Psihodinamična psihoterapija, refleksoterapija in masaža v Selščku pri Cerknici. V Sloveniji delam 23 let. Pošljite povpraševanje ali pokličite 041 824 047.">
 <link rel="canonical" href="https://psihoterapijamcpartlin.com/nova/">
 <meta name="robots" content="noindex">
-<link rel="icon" href="favicon.ico">
+<link rel="icon" href="../favicon.ico">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="sl_SI">
 <meta property="og:title" content="Psihoterapija McPartlin">
 <meta property="og:description" content="Psihoterapija, refleksoterapija in masaža. Selšček 37, 1382 Begunje pri Cerknici.">
 <meta property="og:url" content="https://psihoterapijamcpartlin.com/nova/">
-<meta property="og:image" content="https://psihoterapijamcpartlin.com/img/prostor-terapija.jpg">
+<meta property="og:image" content="https://psihoterapijamcpartlin.com/nova/img/prostor-terapija.jpg">
 <style>
 :root{--cream:#f6f5fa;--paper:#ffffff;--ink:#23233d;--muted:#5a5a75;--green:#2b2a6b;--green-dark:#131347;--sage:#d9d7ea;--sage-2:#efedf6;--clay:#5b5a9e;--clay-dark:#44438a;--line:#ddd9ec;--radius:22px;--shadow:0 24px 60px rgba(38,51,43,.14)}
 *{box-sizing:border-box}
@@ -382,12 +382,24 @@ form.addEventListener("submit", function(e){
       "_subject": "Novo povpraševanje: " + data.service, "_template": "table", "_captcha": "false"
     })
   }).then(function(res){
-    if (!res.ok) { throw new Error("send failed"); }
-    return res.json();
+    return res.json().catch(function(){ return {}; }).then(function(body){
+      // FormSubmit answers HTTP 200 even when it refuses a submission,
+      // with {"success":"false","message":"..."} (e.g. before the
+      // one-time activation click). Only "true" means it was sent.
+      if (!res.ok || (body.success !== true && body.success !== "true")) {
+        var err = new Error(body.message || "send failed");
+        err.activation = /activation/i.test(body.message || "");
+        throw err;
+      }
+    });
   }).then(function(){
     showStatus("ok", "<strong>Hvala za sporočilo.</strong>");
     form.reset();
-  }).catch(function(){
+  }).catch(function(err){
+    if (err && err.activation) {
+      showStatus("err", "Sporočilo še ni bilo dostavljeno: obrazec čaka na aktivacijo. Pokličite <a href=\"tel:+38641824047\">041 824 047</a> ali pošljite e-pošto: <a href=\"" + mailtoFallback(data) + "\">pošljite e-pošto sami</a>.");
+      return;
+    }
     showStatus("err", "Sporočila ni bilo mogoče poslati. Prosimo, pokličite <a href=\"tel:+38641824047\">041 824 047</a> ali pošljite e-pošto: <a href=\"" + mailtoFallback(data) + "\">pošljite e-pošto sami</a>.");
   }).finally(function(){
     submitBtn.disabled = false;
