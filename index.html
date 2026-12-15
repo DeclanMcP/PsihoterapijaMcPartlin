@@ -1,210 +1,410 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="sl">
 <head>
-
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="">
-    <meta name="author" content="Declan McPartlin">
-
-    <link rel="icon" type="image/png" href="favicon.ico" />
-
-    <title>Psihoterapija McPartlin</title>
-
-    <!-- Bootstrap Core CSS -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link href="css/business-casual.css" rel="stylesheet">
-
-    <!-- Fonts -->
-    <link href="http://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css">
-    <link href="http://fonts.googleapis.com/css?family=Josefin+Slab:100,300,400,600,700,100italic,300italic,400italic,600italic,700italic" rel="stylesheet" type="text/css">
-
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psihoterapija, refleksoterapija in masaža | Psihoterapija McPartlin</title>
+<meta name="description" content="Psihodinamična psihoterapija, refleksoterapija in masaža v Selščku pri Cerknici. V Sloveniji delam 23 let. Pošljite povpraševanje ali pokličite 041 824 047.">
+<link rel="canonical" href="https://psihoterapijamcpartlin.com/">
+<link rel="icon" href="favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sl_SI">
+<meta property="og:title" content="Psihoterapija McPartlin">
+<meta property="og:description" content="Psihoterapija, refleksoterapija in masaža. Selšček 37, 1382 Begunje pri Cerknici.">
+<meta property="og:url" content="https://psihoterapijamcpartlin.com/">
+<meta property="og:image" content="https://psihoterapijamcpartlin.com/img/prostor-terapija.jpg">
+<style>
+:root{--cream:#f6f5fa;--paper:#ffffff;--ink:#23233d;--muted:#5a5a75;--green:#2b2a6b;--green-dark:#131347;--sage:#d9d7ea;--sage-2:#efedf6;--clay:#5b5a9e;--clay-dark:#44438a;--line:#ddd9ec;--radius:22px;--shadow:0 24px 60px rgba(38,51,43,.14)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;font-size:17px}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;line-height:1.12;color:var(--green-dark);margin:0 0 .55em;font-weight:600}
+h1{font-size:clamp(2.5rem,6vw,4.4rem);letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.015em}
+h3{font-size:1.45rem}
+p{margin:0 0 1em}
+.wrap{width:min(1160px,92%);margin:0 auto}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:700;color:var(--clay-dark);margin-bottom:1rem}
+.lead{font-size:1.22rem;color:var(--muted);max-width:36rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:1rem;padding:.9rem 1.5rem;border-radius:999px;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-dark)}
+.btn-clay{background:var(--clay);color:#fff}
+.btn-clay:hover{background:var(--clay-dark)}
+.btn-ghost{background:transparent;color:var(--green-dark);box-shadow:inset 0 0 0 2px var(--green)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
+header{position:sticky;top:0;z-index:50;background:rgba(246,245,250,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1.5rem;padding:.85rem 0;position:relative}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--green-dark);font-family:Fraunces,Georgia,serif;font-size:1.28rem;font-weight:700;line-height:1.1}
+.brand small{display:block;font-family:Inter,system-ui,sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.logo{height:54px;width:auto}
+.nav-links{display:flex;gap:1.6rem;margin-left:auto;align-items:center}
+.nav-links a{text-decoration:none;color:var(--ink);font-weight:600}
+.nav-links a:hover{color:var(--clay-dark)}
+.nav .btn{padding:.65rem 1.15rem;color:#fff}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;font-size:1rem;font-weight:700;color:var(--green-dark);cursor:pointer;padding:.6rem}
+.hero{padding:4.5rem 0 5.5rem;overflow:hidden;background:linear-gradient(rgba(246,245,250,.88),rgba(246,245,250,.94)),url('img/bg.svg') center/cover no-repeat}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.hero-ctas{display:flex;gap:.9rem;flex-wrap:wrap;margin:1.8rem 0 2rem}
+.trust{display:flex;gap:.6rem;flex-wrap:wrap;padding:0;margin:0;list-style:none}
+.trust li{background:var(--sage-2);border:1px solid var(--sage);color:var(--green-dark);font-weight:600;font-size:.92rem;padding:.45rem .9rem;border-radius:999px}
+.hero-media{position:relative}
+.hero-media .main{border-radius:28px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-media .portrait{position:absolute;left:-2.2rem;bottom:-2.6rem;width:42%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:6px solid var(--cream);box-shadow:var(--shadow)}
+.hero-note{position:absolute;right:1rem;top:1rem;background:rgba(255,253,249,.94);border-radius:16px;padding:.8rem 1.05rem;font-size:.92rem;font-weight:600;color:var(--green-dark);box-shadow:var(--shadow);max-width:15rem;margin:0}
+section{padding:4.5rem 0}
+.section-head{max-width:44rem;margin-bottom:2.6rem}
+.section-head p{color:var(--muted);font-size:1.1rem}
+.alt{background:var(--paper);border-block:1px solid var(--line)}
+.sage{background:var(--sage-2)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;display:flex;flex-direction:column}
+.card .icon{width:52px;height:52px;border-radius:16px;background:var(--sage);display:grid;place-items:center;margin-bottom:1.2rem}
+.card .icon svg{width:27px;height:27px;stroke:var(--green);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--muted)}
+.card .meta{margin-top:auto;padding-top:1.1rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.price{font-family:Fraunces,Georgia,serif;font-size:1.5rem;color:var(--green-dark);font-weight:700}
+.price small{font-family:Inter,system-ui,sans-serif;font-size:.88rem;color:var(--muted);font-weight:600}
+.card .btn{padding:.6rem 1.1rem;font-size:.95rem}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.step{background:rgba(255,255,255,.65);border:1px solid var(--sage);border-radius:var(--radius);padding:1.8rem}
+.step .num{font-family:Fraunces,Georgia,serif;font-size:2.2rem;color:var(--clay);line-height:1;margin-bottom:.8rem}
+.step p{color:var(--muted);margin:0}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.two-col p{color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:3.5rem;align-items:center}
+.about-grid img{border-radius:28px;box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;width:100%}
+.credentials{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.8rem}
+.credentials li{padding-left:1.9rem;position:relative;color:var(--muted)}
+.credentials li::before{content:"";position:absolute;left:0;top:.42em;width:.85rem;height:.85rem;border-radius:50%;background:var(--clay)}
+.credentials strong{color:var(--ink)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.gallery figure{margin:0}
+.gallery img{border-radius:18px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.gallery figcaption{font-size:.9rem;color:var(--muted);padding:.55rem .2rem 0}
+.price-table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.price-table th,.price-table td{text-align:left;padding:1.05rem 1.4rem;border-bottom:1px solid var(--line)}
+.price-table tr:last-child td{border-bottom:0}
+.price-table th{background:var(--sage-2);color:var(--green-dark)}
+.price-table td:last-child,.price-table th:last-child{text-align:right;font-weight:700;color:var(--green-dark);white-space:nowrap}
+.note{background:var(--sage-2);border:1px solid var(--sage);border-radius:16px;padding:1.1rem 1.4rem;margin-top:1.4rem;color:var(--green-dark)}
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.4rem;margin-bottom:.8rem}
+summary{cursor:pointer;font-weight:700;color:var(--green-dark)}
+details p{color:var(--muted);margin:.8rem 0 0}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:start}
+.contact-card{background:var(--green-dark);color:#e9e8f4;border-radius:28px;padding:2.2rem}
+.contact-card h3{color:#fff}
+.contact-card a{color:#fff;font-weight:700}
+.contact-card p{color:#c6c4de}
+.contact-lines{display:grid;gap:1.1rem;margin-top:1.6rem}
+.contact-lines span{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:#a3a1c9;font-weight:700}
+.map-btn{margin-top:1.8rem}
+.map-frame{width:100%;height:320px;border:0;border-radius:18px;margin-top:1.2rem;display:none}
+form{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:2.2rem;box-shadow:var(--shadow)}
+.field{margin-bottom:1.15rem}
+label{display:block;font-weight:700;margin-bottom:.4rem;color:var(--green-dark)}
+label small{font-weight:500;color:var(--muted)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+input:focus,select:focus,textarea:focus{border-color:var(--green);outline:3px solid var(--sage)}
+textarea{min-height:7rem;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.consent{display:flex;gap:.7rem;align-items:flex-start;font-weight:500;color:var(--muted);font-size:.95rem}
+.consent input{width:auto;margin-top:.35rem;flex:0 0 auto}
+.honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-status{border-radius:14px;padding:1rem 1.2rem;margin-top:1.2rem;display:none}
+.form-status.ok{display:block;background:var(--sage-2);border:1px solid var(--sage);color:var(--green-dark)}
+.form-status.err{display:block;background:#f6e9ee;border:1px solid #e3bccb;color:#6e243f}
+.form-status a{font-weight:700}
+.privacy{font-size:.9rem;color:var(--muted);margin-top:1rem}
+footer{background:var(--green-dark);color:#c6c4de;padding:3rem 0 6.5rem}
+footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+footer strong{color:#fff;font-family:Fraunces,Georgia,serif;font-size:1.2rem}
+footer a{color:#fff}
+.mobile-bar{display:none}
+@media (max-width:900px){
+.hero-grid,.two-col,.about-grid,.contact-grid{grid-template-columns:1fr}
+.cards,.steps{grid-template-columns:1fr}
+.gallery{grid-template-columns:repeat(2,1fr)}
+.hero{padding-top:2.6rem}
+.hero-media{margin-bottom:2.8rem}
+.hero-media .portrait{left:1rem;bottom:-2.8rem;width:38%}
+section{padding:3.2rem 0}
+.menu-btn{display:block}
+.nav-links{display:none;position:absolute;top:100%;left:-4%;right:-4%;background:var(--cream);flex-direction:column;align-items:flex-start;padding:1.2rem 4%;border-bottom:1px solid var(--line);gap:1rem}
+.nav-links.open{display:flex}
+.form-row{grid-template-columns:1fr}
+form{padding:1.5rem}
+.mobile-bar{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;position:fixed;left:.8rem;right:.8rem;bottom:.8rem;z-index:60}
+.mobile-bar .btn{justify-content:center;box-shadow:var(--shadow)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
-
 <body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#domov">
+<img class="logo" src="img/simpleLogo.png" alt="">
+<span>Psihoterapija McPartlin<small>Selšček 37, Begunje pri Cerknici</small></span>
+</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Meni">&#9776;</button>
+<nav class="nav-links" id="navLinks" aria-label="Glavna navigacija">
+<a href="#storitve">Storitve in cenik</a>
+<a href="#o-meni">O meni</a>
+<a href="#prostori">Prostori</a>
+<a href="#kontakt">Kontakt</a>
+<a class="btn btn-primary" href="tel:+38641824047">041 824 047</a>
+</nav>
+</div>
+</header>
+<main id="domov">
+<div class="hero">
+<div class="wrap hero-grid">
+<div>
+<h1>Psihoterapija McPartlin</h1>
+<p class="lead">Pomagam ljudem z depresijo, s strahovi in paničnimi napadi ter s težavami v odnosih do sebe in drugih, do hrane in do drog.</p>
+<div class="hero-ctas">
+<a class="btn btn-clay" href="#kontakt">Pošljite povpraševanje</a>
+</div>
+</div>
+<div class="hero-media">
+<img class="main" src="img/prostor-terapija.jpg" alt="Prostor z dvema naslanjačema">
+<img class="portrait" src="img/portret.jpg" alt="Portret">
+</div>
+</div>
+</div>
 
-    <div class="brand">Psihoterapija McPartlin</div>
-    <div class="address-bar">Selšček 37, 1382 Begunje pri Cerknici, Slovenija</div>
+<section id="storitve" class="alt">
+<div class="wrap">
+<div class="section-head">
+<h2>Storitve in cenik</h2>
+</div>
+<div class="cards">
+<article class="card">
+<h3>Psihoterapija</h3>
+<p>Psihoterapija je proces in metoda, ki posamezniku pomaga pri osebni rasti in spremembi. Srečanja potekajo v zaupnem odnosu, ob toplini, brezpogojnem sprejemanju in empatiji.</p>
+<div class="meta"><span class="price">50 € <small>za 50 minut</small></span><a class="btn btn-primary" href="#kontakt" data-service="Psihoterapija">Povprašajte</a></div>
+</article>
+<article class="card">
+<h3>Refleksoterapija</h3>
+<p>Točkovna masaža stopal je naravna metoda, ki spodbuja imunski sistem, sprošča in blaži bolečine. Klienti so mi poročali, da že po nekaj tretmajih lažje spijo in lažje prenašajo vsakdanji stres.</p>
+<div class="meta"><span class="price">45 € <small>za 60 minut</small></span><span style="color:var(--muted);font-size:.95rem">Nakup bona: 11. obisk zastonj</span><a class="btn btn-primary" href="#kontakt" data-service="Refleksoterapija">Povprašajte</a></div>
+</article>
+<article class="card">
+<h3>Masaža celega telesa</h3>
+<p>Masaža je namenjena sprostitvi in pomiritvi. Masiram z eteričnimi olji, v masažo je vključena limfna drenaža.</p>
+<div class="meta"><span class="price">30 € <small>za 30 minut</small> · 50 € <small>za 60 minut</small></span><span style="color:var(--muted);font-size:.95rem">Nakup bona: 11. obisk zastonj</span><a class="btn btn-primary" href="#kontakt">Povprašajte</a></div>
+</article>
+<article class="card">
+<h3>Masaža hrbta</h3>
+<p>To je terapevtska masaža. Globinsko masiram in se osredotočam na mišične vozle, ki nastanejo zaradi stresa. Vključena je limfna drenaža. Masaža hrbta je sproščujoča in energična.</p>
+<div class="meta"><span class="price">30 € <small>za 30 minut</small> · 50 € <small>za 60 minut</small></span><span style="color:var(--muted);font-size:.95rem">Nakup bona: 11. obisk zastonj</span><a class="btn btn-primary" href="#kontakt">Povprašajte</a></div>
+</article>
+</div>
+</div>
+</section>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-default" role="navigation">
-        <div class="container">
-            <!-- Brand and toggle get grouped for better mobile display -->
-            <div class="navbar-header">
-                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
-                    <span class="sr-only">Toggle navigation</span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                    <span class="icon-bar"></span>
-                </button>
-                <!-- navbar-brand is hidden on larger screens, but visible when the menu is collapsed -->
-                <a class="navbar-brand" href="index.html">Psihoterapija McPartlin</a>
-            </div>
-            <!-- Collect the nav links, forms, and other content for toggling -->
-            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
-                <ul class="nav navbar-nav">
-                    <li>
-                        <a href="index.html">Domov</a>
-                    </li>
-                    <li>
-                        <a href="about.html">O nas</a>
-                    </li>
-                    <li>
-                        <a href="blog.html">Cenik</a>
-                    </li>
-                    <li>
-                        <a href="contact.html">Kontakt</a>
-                    </li>
-                </ul>
-            </div>
-            <!-- /.navbar-collapse -->
-        </div>
-        <!-- /.container -->
-    </nav>
+<section class="sage">
+<div class="wrap">
+<div class="section-head">
+<h2>Kako poteka psihoterapija</h2>
+</div>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>Uvodni razgovor</h3><p>Prvi korak za vstop v psihoterapijo je razgovor, na katerem dobite potrebne informacije o poteku terapije. Lahko pridete tudi na posvet.</p></div>
+<div class="step"><div class="num">2</div><h3>Uvodna srečanja</h3><p>Psihoterapija se začne s štirimi do petimi uvodnimi srečanji, namenjenimi spoznavanju. Sledi opredelitev težav in cilja terapije.</p></div>
+<div class="step"><div class="num">3</div><h3>Nadaljnja srečanja</h3><p>Pogostost srečanj se dogovori individualno glede na vaše želje in razpoložljivi čas. Pretežen del terapevtskih srečanj je namenjen odkrivanju in odpravljanju težav. Bistven je proces odkrivanja nezavednih vsebin in vzorcev mišljenja in doživljanja, ki so privedli do nastanka problema.</p></div>
+</div>
+<div style="margin-top:3rem;max-width:44rem">
+<h3>Kaj pomeni psihodinamična psihoterapija?</h3>
+<p style="color:var(--muted)">Beseda psihodinamika je sestavljena iz besed psiha in dinamika. Dinamika pomeni procese, ki se dogajajo v psihi; pomagam jih odkriti in ozavestiti.</p>
+</div>
+</div>
+</section>
 
-    <div class="container">
+<section id="o-meni">
+<div class="wrap about-grid">
+<img src="img/portret.jpg" alt="Portret">
+<div>
+<h2>O meni</h2>
+<p>Študij psihodinamične psihoterapije sem končala v Londonu leta 2002, na ustanovi WPF, povezani z University of Roehampton in University of Surrey. Poleg študija sem pridobila 4 leta delovnih izkušenj s klienti, opravila pa sem tudi obvezno osebno terapijo in skupinsko izkušnjo.</p>
+<p>V Sloveniji delam 23 let. Članica sem Društva psihoterapevtov Slovenije in se udeležujem seminarjev v Sloveniji in v Londonu.</p>
+<p>Šolanje za masažo in refleksoterapijo sem opravila v Angliji. Masažo in refleksoterapijo izvajam že 25 let.</p>
+</div>
+</div>
+</section>
 
-        <div class="row">
-            <div class="box">
-                <div class="col-lg-12 text-center">
-                    <hr>
-                    <h2 class="intro-text text-center">Naši prostori
-                    </h2>
-                    <hr>
-                    <div id="carousel-example-generic" class="carousel slide">
-                        <!-- Indicators -->
-                        <ol class="carousel-indicators hidden-xs">
-                            <li data-target="#carousel-example-generic" data-slide-to="0" class="active"></li>
-                            <li data-target="#carousel-example-generic" data-slide-to="1"></li>
-                            <li data-target="#carousel-example-generic" data-slide-to="2"></li>
-                            <li data-target="#carousel-example-generic" data-slide-to="3"></li>
-                        </ol>
+<section id="prostori" class="alt">
+<div class="wrap">
+<div class="section-head">
+<h2>Prostori</h2>
+</div>
+<div class="gallery">
+<figure><img src="img/hisa.jpg" alt="Hiša in dovoz" loading="lazy"></figure>
+<figure><img src="img/prostor-masaza.jpg" alt="Prostor z masažno mizo" loading="lazy"></figure>
+<figure><img src="img/cakalnica.jpg" alt="Čakalnica z belim usnjenim kavčem" loading="lazy"></figure>
+</div>
+</div>
+</section>
 
-                        <!-- Wrapper for slides -->
-                        <div class="carousel-inner">
-                            <div class="item active">
-                                <img class="img-responsive img-full" src="img/001.JPG" alt="">
-                            </div>
-                            <div class="item">
-                                <img class="img-responsive img-full" src="img/002.JPG" alt="">
-                            </div>
-                            <div class="item">
-                                <img class="img-responsive img-full" src="img/003.JPG" alt="">
-                            </div>
-                            <div class="item">
-                                <img class="img-responsive img-full" src="img/004.JPG" alt="">
-                            </div>
-                        </div>
 
-                        <!-- Controls -->
-                        <a class="left carousel-control" href="#carousel-example-generic" data-slide="prev">
-                            <span class="icon-prev"></span>
-                        </a>
-                        <a class="right carousel-control" href="#carousel-example-generic" data-slide="next">
-                            <span class="icon-next"></span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
 
-        <div class="row">
-            <div class="box">
-                <div class="col-lg-12">
-                    <hr>
-                    <h2 class="intro-text text-center">Psihoterapija
-                    </h2>
-                    <hr>
-                    <p>Pomagam ljudem z depresijo, s strahovi in paničnimi napadi. Pa tudi s problemi v odnosih: do sebe in drugih, do hrane, do droge in drugo. Zakaj ne bi težav premagali s pomočjo pogovora.</p>
-                    <p>Psihoterapija je proces in metoda, ki posamezniku pomaga do osebne rasti in spremembe. Prvi korak za vstop v psihoterapijo je razgovor s terapevtom, kjer klient dobi potrebne informacije o poteku terapije. Prve seanse so namenjene za spoznavanje klienta sledi opredelitev in cilj terapije. Nato je pretežen del terapevtskih srečanj namenjen odkrivanju in odpravljanju težav. Bistven je proces odkrivanja nezavednih vsebin in vzorcev mišljenja in doživljanja, ki so privedli do nastanka problema.</p>
+<section id="kontakt">
+<div class="wrap contact-grid">
+<div class="contact-card">
+<h2 style="color:#fff;font-size:1.8rem">Kontakt</h2>
+<div class="contact-lines">
+<p><span>Telefon</span><a href="tel:+38641824047">041 824 047</a></p>
+<p><span>E-pošta</span><a href="mailto:polonamcp@gmail.com">polonamcp@gmail.com</a></p>
+<p><span>Naslov</span>Selšček 37, 1382 Begunje pri Cerknici</p>
+</div>
+<button class="btn btn-clay map-btn" id="mapBtn" type="button">Prikažite zemljevid (Google Zemljevidi)</button>
+<iframe class="map-frame" id="mapFrame" title="Zemljevid: Selšček 37, Begunje pri Cerknici" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
 
-<p>Psihoterapija se odvija enkrat tedensko po 50 min v terapevtskem odnosu zaupnosti, topline, brezpogojnega sprejemanja in empatije, ki klientu omogoča da se odpre in vstopi na pot samo-spoznavanja. Namenjena je ljudem z različnimi življenskimi težavami in psihično stisko.</p>
+<form id="enquiryForm" novalidate>
+<h3>Pišite mi</h3>
+<p style="color:var(--muted)">Če imate kakšno vprašanje ali si želite termin, mi pišite. Termin je dogovorjen šele, ko ga potrdim.</p>
+<div class="form-row">
+<div class="field"><label for="name">Ime in priimek *</label><input id="name" name="Ime in priimek" type="text" autocomplete="name" required></div>
+<div class="field"><label for="phone">Telefon *</label><input id="phone" name="Telefon" type="tel" autocomplete="tel" required></div>
+</div>
+<div class="field"><label for="email">E-pošta *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="form-row">
+<div class="field"><label for="service">Storitev *</label>
+<select id="service" name="Storitev" required>
+<option value="">Izberite storitev</option>
+<option>Psihoterapija</option>
+<option>Refleksoterapija</option>
+<option>Masaža celega telesa, 30 minut</option>
+<option>Masaža celega telesa, 60 minut</option>
+<option>Masaža hrbta, 30 minut</option>
+<option>Masaža hrbta, 60 minut</option>
+<option>Drugo / vprašanje</option>
+</select></div>
+<div class="field"><label for="when">Kdaj vam ustreza? <small>(neobvezno)</small></label><input id="when" name="Želeni termin" type="text"></div>
+</div>
+<div class="field"><label for="message">Sporočilo <small>(neobvezno)</small></label><textarea id="message" name="Sporočilo"></textarea></div>
+<div class="honeypot" aria-hidden="true"><label><input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+<div class="field"><label class="consent"><input id="consent" type="checkbox" required><span>Strinjam se, da se podatki iz obrazca prek storitve FormSubmit pošljejo na polonamcp@gmail.com in uporabijo za odgovor na to povpraševanje. *</span></label></div>
+<button class="btn btn-clay" type="submit" id="submitBtn">Pošljite sporočilo</button>
+<div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+<p class="privacy">Polja z * so obvezna.</p>
+</form>
+</div>
+</section>
+</main>
 
-<p>Kaj pomeni psihodinamična psihoterapija? Psihodinamika je sestavljena beseda iz psihe, katero obravnava. Dinamika pa so procesi ki se dogajajo v psihi, terapevt pa pomaga odkriti te procese in jih ozavestiti, za osebnostno rast in spremembe.</p>
-                    <p>Lahko pridete na posvet sicer pa se psihoterapija začne s štirimi do petimi uvodnimi srečanji.</p>
-                </div>
-            </div>
-        </div>
+<footer>
+<div class="wrap">
+<div>
+<img src="img/simpleLogo.png" alt="" style="height:64px;width:auto;background:#fff;border-radius:12px;padding:6px;margin-bottom:.6rem"><br><strong>Psihoterapija McPartlin</strong>
+<p>Selšček 37, 1382 Begunje pri Cerknici<br><a href="tel:+38641824047">041 824 047</a> · <a href="mailto:polonamcp@gmail.com">polonamcp@gmail.com</a></p>
+</div>
+<p>© 2026 Declan McPartlin</p>
+</div>
+</footer>
 
-        <div class="row">
-            <div class="box">
-                <div class="col-lg-12">
-                    <hr>
-                    <h2 class="intro-text text-center">Refleksoterapija
-                    </h2>
-                    <hr>
-                    <p>Predstavljam vam Refleksoterapijo, velikokrat omenjano kot točkovno masažo stopal. Je naravna metoda zdravljenja brez zdravil, ki spodbuja naš imunski sistem. Kot akupresura se refleksoterapija uporablja na kitajskem in drugod že 5000 let.</p>
-                    <p>Zadnjih 20 let se refleksoterapija spet uveljavlja med alternativne terapije in danes je priznana kot varna in efektivna terapija, ki stimulira telesne funkcije, notranje organe in druge dele telesa z natančno točkovno masažo stopal.</p>
-                    <p>V tujini, kjer sem se izučila refleksoterapije, sem si pridobila več letnih izkušenj in lahko rečem, da refleksoterapija sprošča, blaži bolečine, okrevanje je hitrejše po bolezni in medicinskih posegih. Klienti so mi poročali, da že po nekaj trtmanih lažje spijo in prenašajo vsakdanji stres. Refleksoterapija deluje preventivno in kurativno.</p>
-                    <p>Za tretma si vzamete eno  uro časa.</p>
-                </div>
-            </div>
-        </div>
-        
-            
-        <div class="row">
-            <div class="box">
-                <div class="col-lg-12">
-                    <hr>
-                    <h2 class="intro-text text-center">Masaža celega telesa
-                    </h2>
-                    <hr>
-                    <p>Namenjena je za sprostitev in pomiritev. Masiram z eteričnimi olji. V masažo je vključena limfna drenaža. Tretma traja eno uro in pol.</p>
-                </div>
-            </div>
-        </div>
-    
-        <div class="row">
-            <div class="box">
-                <div class="col-lg-12">
-                    <hr>
-                    <h2 class="intro-text text-center">Masaža hrbta
-                    </h2>
-                    <hr>
-                    <p>To je terapevtska masaža, globinsko masiram in se koncentriram na mišične vozle, ki nastanejo zaradi stresa. Vključena je tudi limfna drenaža. Masaža hrbta je sproščujoča in energična. Za tretma si vzamete eno uro časa.</p>
-                </div>
-            </div>
-        </div>
+<div class="mobile-bar">
+<a class="btn btn-primary" href="tel:+38641824047">Pokličite</a>
+<a class="btn btn-clay" href="#kontakt">Povpraševanje</a>
+</div>
 
-    </div>
-
-    <!-- /.container -->
-
-    <footer>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12 text-center">
-                    <p>Copyright &copy; Declan McPartlin 2015</p>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- jQuery -->
-    <script src="js/jquery.js"></script>
-
-    <!-- Bootstrap Core JavaScript -->
-    <script src="js/bootstrap.min.js"></script>
-
-    <!-- Script to Activate the Carousel -->
-    <script>
-    $('.carousel').carousel({
-        interval: 5000 //changes the speed
+<script>
+(function(){
+"use strict";
+var PREVIEW = window.__PREVIEW__ === true;
+var menuBtn = document.getElementById("menuBtn");
+var navLinks = document.getElementById("navLinks");
+menuBtn.addEventListener("click", function(){
+  var open = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+navLinks.addEventListener("click", function(e){
+  if (e.target.tagName === "A") { navLinks.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+});
+var serviceSelect = document.getElementById("service");
+document.querySelectorAll("[data-service]").forEach(function(link){
+  link.addEventListener("click", function(){ serviceSelect.value = link.getAttribute("data-service"); });
+});
+var mapBtn = document.getElementById("mapBtn");
+var mapFrame = document.getElementById("mapFrame");
+mapBtn.addEventListener("click", function(){
+  mapFrame.src = "https://www.google.com/maps?q=Sel%C5%A1%C4%8Dek+37,+1382+Begunje+pri+Cerknici&output=embed";
+  mapFrame.style.display = "block";
+  mapBtn.style.display = "none";
+});
+var form = document.getElementById("enquiryForm");
+var status = document.getElementById("formStatus");
+var submitBtn = document.getElementById("submitBtn");
+function showStatus(kind, html){ status.className = "form-status " + kind; status.innerHTML = html; }
+function mailtoFallback(data){
+  var body = ["Ime in priimek: " + data.name, "Telefon: " + data.phone, "E-pošta: " + data.email,
+    "Storitev: " + data.service, "Želeni termin: " + (data.when || "-"), "", data.message || ""].join("\n");
+  return "mailto:polonamcp@gmail.com?subject=" + encodeURIComponent("Povpraševanje: " + data.service) +
+    "&body=" + encodeURIComponent(body);
+}
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  var data = {
+    name: document.getElementById("name").value.trim(),
+    phone: document.getElementById("phone").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    service: serviceSelect.value,
+    when: document.getElementById("when").value.trim(),
+    message: document.getElementById("message").value.trim(),
+    honey: form.querySelector("[name=_honey]").value,
+    consent: document.getElementById("consent").checked
+  };
+  if (!data.name || !data.phone || !data.service || !data.consent ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    showStatus("err", "Izpolnite obvezna polja, vnesite veljaven e-poštni naslov in potrdite soglasje.");
+    return;
+  }
+  if (data.honey) { return; }
+  if (PREVIEW) {
+    showStatus("ok", "<strong>Hvala, " + data.name.split(" ")[0] + ".</strong> To je predogled, zato sporočilo ni bilo poslano. Na živi strani bi zdaj prispelo na e-pošto prakse.");
+    form.reset();
+    return;
+  }
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Pošiljam …";
+  fetch("https://formsubmit.co/ajax/polonamcp@gmail.com", {
+    method: "POST",
+    headers: {"Content-Type": "application/json", "Accept": "application/json"},
+    body: JSON.stringify({
+      "Ime in priimek": data.name, "Telefon": data.phone, "email": data.email,
+      "Storitev": data.service, "Želeni termin": data.when, "Sporočilo": data.message,
+      "_subject": "Novo povpraševanje: " + data.service, "_template": "table", "_captcha": "false"
     })
-    </script>
-
-<a href="nova/" style="position:fixed;right:16px;bottom:16px;z-index:9999;background:#131347;color:#fff;padding:10px 18px;border-radius:999px;font:600 15px Arial,sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.35)">Nova spletna stran &rarr;</a>
+  }).then(function(res){
+    return res.json().catch(function(){ return {}; }).then(function(body){
+      // FormSubmit answers HTTP 200 even when it refuses a submission,
+      // with {"success":"false","message":"..."} (e.g. before the
+      // one-time activation click). Only "true" means it was sent.
+      if (!res.ok || (body.success !== true && body.success !== "true")) {
+        var err = new Error(body.message || "send failed");
+        err.activation = /activation/i.test(body.message || "");
+        throw err;
+      }
+    });
+  }).then(function(){
+    showStatus("ok", "<strong>Hvala za sporočilo.</strong>");
+    form.reset();
+  }).catch(function(err){
+    if (err && err.activation) {
+      showStatus("err", "Sporočilo še ni bilo dostavljeno: obrazec čaka na aktivacijo. Pokličite <a href=\"tel:+38641824047\">041 824 047</a> ali pošljite e-pošto: <a href=\"" + mailtoFallback(data) + "\">pošljite e-pošto sami</a>.");
+      return;
+    }
+    showStatus("err", "Sporočila ni bilo mogoče poslati. Prosimo, pokličite <a href=\"tel:+38641824047\">041 824 047</a> ali pošljite e-pošto: <a href=\"" + mailtoFallback(data) + "\">pošljite e-pošto sami</a>.");
+  }).finally(function(){
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Pošljite sporočilo";
+  });
+});
+})();
+</script>
 </body>
-
 </html>
